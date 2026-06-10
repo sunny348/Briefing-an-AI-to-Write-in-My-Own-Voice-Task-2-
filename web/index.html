@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brief an AI to Write in Your Voice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◑</span>
+      <div class="brand-text">
+        <h1>Brief an AI to Write in Your Voice</h1>
+        <p>Sit my DBMS exam — <em>in my voice</em></p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="model-field">
+        <span>Model</span>
+        <select id="model-select" title="Locally pulled Ollama models">
+          <option value="llama3.1">llama3.1</option>
+        </select>
+      </label>
+      <span id="ollama-status" class="status-pill" title="Ollama connection">
+        <span class="dot"></span> checking…
+      </span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: inputs -->
+    <section class="panel inputs">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="brief" role="tab">The Brief</button>
+        <button class="tab" data-tab="questions" role="tab">Questions</button>
+        <span class="tab-spacer"></span>
+        <button id="save-btn" class="ghost-btn" title="Save brief & questions to disk">Save</button>
+      </div>
+
+      <div class="tab-body">
+        <textarea id="brief" class="editor" spellcheck="false"
+          placeholder="The brief / persona — becomes the system prompt…"></textarea>
+        <textarea id="questions" class="editor hidden" spellcheck="false"
+          placeholder="The exam paper — becomes the user message…"></textarea>
+      </div>
+
+      <div class="run-row">
+        <button id="run-btn" class="run-btn">
+          <span class="run-label">Sit the exam</span>
+          <span class="run-spinner" aria-hidden="true"></span>
+        </button>
+        <button id="stop-btn" class="ghost-btn hidden">Stop</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: output -->
+    <section class="panel output">
+      <div class="output-head">
+        <h2>Answer sheet</h2>
+        <div class="output-actions">
+          <span id="char-count" class="meta">—</span>
+          <button id="copy-btn" class="ghost-btn" disabled>Copy</button>
+        </div>
+      </div>
+      <div id="answer" class="answer">
+        <div class="empty-state">
+          <span class="empty-mark">✎</span>
+          <p>Your answer sheet will stream here, written like a mid-tier student under time pressure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

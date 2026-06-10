@@ -1,0 +1,3 @@
+# Only needed for the API runner (src/sit_exam.py).
+# The local runner (src/sit_exam_local.py) uses the standard library only.
+anthropic

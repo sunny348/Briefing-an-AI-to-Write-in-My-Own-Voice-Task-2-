@@ -1,0 +1,21 @@
+Q1. Define a DBMS and list any four advantages of a DBMS over a traditional file system.
+
+Q2. What is normalization? Normalize the relation
+    EMP(EmpID, EmpName, DeptID, DeptName, DeptLocation)
+    up to 3NF, showing the functional dependencies and each decomposition step.
+
+Q3. Write SQL queries on the schema:
+    EMPLOYEE(emp_id, name, dept_name, salary, manager_id)
+    (a) List the name and salary of employees earning more than the average salary.
+    (b) For each department, show the department name and the number of employees,
+        only for departments having more than 3 employees.
+
+Q4. Explain the ACID properties of a transaction with a one-line example for each.
+
+Q5. Consider the schedule:
+    T1: R(A) W(A)        T2: R(A) W(A) R(B) W(B)
+    Determine whether the schedule is conflict serializable. Justify using a
+    precedence (serializability) graph.
+
+Q6. Briefly explain Two-Phase Locking (2PL) and how it can lead to deadlock.
+    Mention one method to handle deadlocks.
